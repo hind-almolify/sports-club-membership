@@ -1,17 +1,57 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findMember, normalizeAcademicId, committees } from './members.ts';
-test('finds the requested member and assigned committee', () => {
- const member = findMember('442013456');
- assert.equal(member?.name, 'شوق العتيبي');
- assert.equal(member?.seat, 'D-024');
- assert.equal(committees.find(c => c.code === member?.committee)?.arabic, 'التطوير - الساعات التطوعية');
- assert.equal(member?.season, '2026/2027');
+import { normalizeAcademicId, validAcademicId, toMember } from './members.ts';
+import { POST } from '../app/api/members/lookup/route.ts';
+
+const record = { name: 'عضو اختبار', academic_id: '123456789', committee: 'لجنة الاختبار', committee_code: 'B', seat_number: 'B-042' };
+const request = (value: unknown) => new Request('http://localhost/api/members/lookup', { method: 'POST', body: JSON.stringify(value), headers: { 'Content-Type': 'application/json' } });
+
+test('normalizes Arabic and Persian academic IDs and rejects malformed input', () => {
+  assert.equal(normalizeAcademicId(' ١٢٣٤٥٦٧٨٩ '), '123456789');
+  assert.equal(normalizeAcademicId('۱۲۳۴۵۶۷۸۹'), '123456789');
+  for (const value of [null, 123456789, '', '12345678', '1234567890', 'abc', '123 456789']) assert.equal(validAcademicId(value), false);
+  assert.equal(validAcademicId(' ١٢٣٤٥٦٧٨٩ '), true);
 });
-test('accepts Arabic and Persian numerals with surrounding whitespace', () => {
- assert.equal(normalizeAcademicId(' ٤٤٢٠١٣٤٥٦ '), '442013456');
- assert.equal(findMember('۴۴۲۰۱۳۴۵۶')?.seat, 'D-024');
+test('maps database names, committee code and seat without demo data', () => {
+  assert.deepEqual(toMember(record), { name: record.name, englishName: record.name, academicId: record.academic_id, committee: 'B', committeeLabel: record.committee, seat: 'B-042', season: '2026/2027' });
+  assert.equal(toMember({ ...record, seat_number: 42 }).seat, '42');
+  assert.throws(() => toMember({ ...record, committee: '' }));
 });
-test('unknown and malformed IDs do not match a member', () => {
- for (const id of ['', '123456789', '44201345', '4420134560', 'abc', '442 013456']) assert.equal(findMember(id), undefined);
+test('lookup validates before querying and handles Supabase results safely', async t => {
+  // Dummy credentials exist only in this test process; .env.local is never loaded or changed.
+  const oldUrl = process.env.SUPABASE_URL, oldKey = process.env.SUPABASE_SECRET_KEY;
+  process.env.SUPABASE_URL = 'https://example.supabase.co';
+  process.env.SUPABASE_SECRET_KEY = 'test-server-key';
+  t.after(() => {
+    if (oldUrl === undefined) delete process.env.SUPABASE_URL; else process.env.SUPABASE_URL = oldUrl;
+    if (oldKey === undefined) delete process.env.SUPABASE_SECRET_KEY; else process.env.SUPABASE_SECRET_KEY = oldKey;
+  });
+  let calls = 0, status = 200, payload: unknown = [record];
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    calls++;
+    const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+    assert.equal(url.pathname, '/rest/v1/members');
+    assert.equal(url.searchParams.get('academic_id'), 'eq.123456789');
+    assert.equal(url.searchParams.get('select'), 'name,academic_id,committee,committee_code,seat_number');
+    return new Response(JSON.stringify(payload), { status, headers: { 'Content-Type': 'application/json' } });
+  });
+  for (const body of [{}, null, { academic_id: 123456789 }, { academic_id: 'bad' }]) assert.equal((await POST(request(body))).status, 400);
+  assert.equal((await POST(new Request('http://localhost', { method: 'POST', body: '{' }))).status, 400);
+  assert.equal(calls, 0);
+  const found = await POST(request({ academic_id: ' ١٢٣٤٥٦٧٨٩ ' }));
+  assert.equal(found.status, 200);
+  assert.equal(found.headers.get('Cache-Control'), 'no-store');
+  assert.deepEqual(await found.json(), record);
+  payload = [];
+  assert.equal((await POST(request({ academic_id: record.academic_id }))).status, 404);
+  payload = [record, record];
+  assert.equal((await POST(request({ academic_id: record.academic_id }))).status, 500);
+  status = 400; payload = { message: 'private database details', details: 'sensitive', code: 'XX000' };
+  const failed = await POST(request({ academic_id: record.academic_id }));
+  assert.equal(failed.status, 500);
+  assert.equal((await failed.text()).includes('private'), false);
+  delete process.env.SUPABASE_SECRET_KEY;
+  const previousCalls = calls;
+  assert.equal((await POST(request({ academic_id: record.academic_id }))).status, 500);
+  assert.equal(calls, previousCalls);
 });

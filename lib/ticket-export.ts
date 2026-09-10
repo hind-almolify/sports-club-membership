@@ -10,10 +10,18 @@ export async function createTicketImage(member: Member, committee: Committee, la
   await document.fonts.ready;
   const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1560;
   const ctx = canvas.getContext("2d"); if(!ctx) throw new Error("Canvas unavailable");
-  const font = language === "ar" ? '"Noto Sans Arabic Variable", sans-serif' : 'Arial, sans-serif';
+  const font = language === "ar" ? getComputedStyle(document.documentElement).getPropertyValue("--font-alexandria").trim() || 'sans-serif' : 'Arial, sans-serif';
   ctx.fillStyle = "#0b2118"; ctx.fillRect(0,0,1080,1560);
   ctx.fillStyle = "#f1f0e7"; ctx.beginPath();ctx.roundRect(48,48,984,1464,24);ctx.fill();
   ctx.fillStyle = "#183f2e";ctx.beginPath();ctx.roundRect(48,48,984,292,[24,24,0,0]);ctx.fill();
+  // Render the complete original PNG at its intrinsic ratio, including transparent margins.
+  const logo = new Image();
+  logo.src = "/logos/sport-club-white.png";
+  try {
+    await logo.decode();
+    const scale = 100 / 331;
+    ctx.drawImage(logo,82 - 104 * scale,82 - 137 * scale,577 * scale,597 * scale);
+  } catch { /* Keep the membership export available if the logo cannot load. */ }
   const text = (value: string, y: number, size: number, color = "#163226", weight = 500) => {
     ctx.fillStyle=color;ctx.font=`${weight} ${size}px ${font}`;ctx.textAlign="center";ctx.direction=language === "ar" ? "rtl" : "ltr";ctx.fillText(value,540,y,870);
   };
@@ -22,7 +30,7 @@ export async function createTicketImage(member: Member, committee: Committee, la
   const rule = (y:number) => {ctx.strokeStyle="#b9c1b3";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(132,y);ctx.lineTo(948,y);ctx.stroke();}
   rule(581);text(t.academicId,629,23,"#748172");text(member.academicId,694,46,"#14271c",600);
   rule(738);text(t.committee,787,23,"#748172");text(committeeName(committee,language),851,language === "ar" ? 36 : 35,"#14271c",600);
-  rule(904);text(t.seat,963,23,"#748172");text(member.seat,1043,66,"#14271c",700);
+  rule(904);text(t.seat,963,23,"#748172");text(member.seat,1043,66,"#14271c",600);
   const originX=442, originY=1090, cell=7;
   ctx.fillStyle="#203e2b";
   for(const [x,y] of [[0,0],[20,0],[0,20]]) {ctx.fillRect(originX+x*cell,originY+y*cell,7*cell,7*cell);ctx.clearRect(originX+(x+1)*cell,originY+(y+1)*cell,5*cell,5*cell);ctx.fillStyle="#f1f0e7";ctx.fillRect(originX+(x+1)*cell,originY+(y+1)*cell,5*cell,5*cell);ctx.fillStyle="#203e2b";ctx.fillRect(originX+(x+2)*cell,originY+(y+2)*cell,3*cell,3*cell);}
