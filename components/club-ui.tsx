@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Check, Circle, Flag, Footprints, PersonStanding, Volleyball, Waves } from "lucide-react";
+import { ArrowRight, Building2, Check, Circle, Gamepad2, Footprints, PersonStanding, Volleyball, Waves } from "lucide-react";
 import type { Language, Step } from "@/lib/types";
 import type { Translations } from "@/lib/translations";
 
@@ -17,5 +17,5 @@ export function ProgressIndicator({ step, t }: { step: Step; t: Translations }) 
   return <ol className="journey-progress" aria-label={t.journey}>{[t.findMember,t.sectionStep,t.seatStep,t.ticketStep].map((label,i) => <li key={i} className={i === current ? "current" : i < current ? "complete" : ""} aria-current={i === current ? "step" : undefined}><span className="step-number">{i < current ? <Check size={13}/> : String(i+1).padStart(2,"0")}</span><span>{label}</span></li>)}</ol>;
 }
 export function SportsStrip({ t }: { t: Translations }) {
-  return <div className="sports-strip"><span className="sports-caption">{t.community}</span><div className="sports-list">{[[Volleyball,t.basketball],[Volleyball,t.volleyball],[Footprints,t.athletics],[Waves,t.swimming],[PersonStanding,t.badminton],[Flag,t.golf],[Circle,t.football]].map(([Icon,label],i) => { const SportIcon = Icon as typeof Volleyball; return <span key={i}><SportIcon size={21} strokeWidth={1.3}/><span>{label as string}</span></span>; })}</div></div>;
+  return <div className="sports-strip"><span className="sports-caption">{t.community}</span><div className="sports-list">{[[Volleyball,t.basketball],[Volleyball,t.volleyball],[Footprints,t.athletics],[Waves,t.swimming],[PersonStanding,t.badminton],[Gamepad2,t.esports],[Circle,t.football]].map(([Icon,label],i) => { const SportIcon = Icon as typeof Volleyball; return <span key={i}><SportIcon size={21} strokeWidth={1.3}/><span>{label as string}</span></span>; })}</div></div>;
 }

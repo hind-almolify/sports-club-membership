@@ -17,11 +17,14 @@ svg{flex-shrink:0}
 bdi{unicode-bidi:isolate}
 .experience{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column}
 .venue-background,.venue-shade{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.venue-background{background:url("/images/stadium-tunnel.webp") center 60%/cover no-repeat}
+.venue-background{background:#07110d}
+.venue-background img{object-fit:cover;object-position:center 60%}
+.step-lookup .venue-background img,.step-ticket .venue-background img{object-position:center center}
 .venue-shade{z-index:-1;background:linear-gradient(180deg,#030b07b0 0%,#04120b21 50%,#030a07d9 100%)}
-.experience:not(.step-home) .venue-background{filter:blur(4px);transform:scale(1.025)}
+.step-lookup .venue-background,.step-ticket .venue-background{opacity:.75}
+.step-section .venue-background{opacity:.85}
 .experience:not(.step-home) .venue-shade{background:linear-gradient(180deg,#051009c9,#04120bb0 45%,#030b07eb)}
-.step-seat .venue-shade,.step-confirmation .venue-shade{background:#04100ce3!important}
+.step-seat .venue-shade{background:#04100ce3!important}
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1600px;width:100%;margin:0 auto;padding:29px 5%;min-height:114px;position:relative}
 .site-header::after{content:"";position:absolute;bottom:0;inset-inline:5%;height:1px;background:var(--line)}
 .brand-lockup{display:flex;align-items:center;gap:23px;padding:0;text-align:start}
@@ -156,21 +159,6 @@ button.seat-hit-area:hover{border-color:#d8efbd9c;box-shadow:0 0 40px #c2e69c2a}
 .story-seat{font:600 64px/1.2 "Barlow Condensed",sans-serif;display:block;color:#d8e8c3;margin:9px 0 12px}
 .seat-owner{display:block;font-size:17px;color:#d7e0cc}
 .assigned-note{display:flex;align-items:center;gap:7px;color:#a7c18f;font-size:11px;margin-top:20px}
-.confirmation-stage{padding:5px 5% 50px;max-width:1000px;margin:auto}
-.confirmation-top{display:flex;align-items:center;justify-content:center;gap:23px;margin:15px auto 25px;text-align:start}
-.success-symbol{border:1px solid #d6e7c1;background:#86a76b33;box-shadow:0 0 30px #bbd39b1c;border-radius:50%;width:53px;height:53px;display:grid;place-items:center;flex-shrink:0}
-.confirmation-top h1{font-size:37px;margin:5px 0}
-.confirmation-top .page-copy{font-size:13px;max-width:600px}
-.confirmation-photo{max-width:780px;margin:auto}
-.confirmation-photo .seat-photograph{aspect-ratio:1.9}
-.confirmation-photo img{object-fit:cover;object-position:center 55%}
-.confirmation-photo .seat-hit-area{top:21%;height:66%}
-.confirmation-photo .seat-plaque{top:34%;font-size:28px}
-.confirmation-photo .neighbor-number{top:42%}
-.confirmation-bottom{display:flex;align-items:center;justify-content:space-between;gap:28px;max-width:780px;margin:22px auto 0}
-.confirmation-bottom>div{display:flex;align-items:center;gap:24px;font-size:12px;line-height:1.8;color:#c8d7bc}
-.confirmation-bottom strong{font:600 34px "Barlow Condensed",sans-serif;white-space:nowrap}
-.confirmation-bottom .primary{font-size:13px}
 .ticket-stage{padding:12px 5% 35px;max-width:1120px;margin:auto;text-align:center}
 .ticket-stage .eyebrow{justify-content:center}
 .ticket-stage .page-copy{margin:auto}
@@ -233,10 +221,10 @@ button.seat-hit-area:hover{border-color:#d8efbd9c;box-shadow:0 0 40px #c2e69c2a}
 @media(max-width:700px){
  .site-header{padding:19px 5% 14px;flex-wrap:wrap;gap:12px;min-height:105px}.brand-lockup{gap:12px}.university-brand{font-size:8px;gap:3px}.university-brand svg{width:22px;height:22px}.brand-divider{height:35px}.club-mark{width:27px;height:39px}.club-brand{gap:8px}.club-brand strong{font-size:11px}.club-brand small{font-size:7px;margin-top:2px}.header-actions{gap:8px}.header-actions>.season{display:none}.language-switcher{gap:6px;font-size:10px}.language-switcher button{min-height:40px}
  [lang=en] .club-brand strong{font-size:10px;max-width:110px;line-height:1.6}[lang=en] .club-brand small{font-size:6px;letter-spacing:.3px}
- .landing{padding:46px 6% 0;min-height:calc(100svh - 156px)}.landing-copy{max-width:100%}.landing h1{font-size:clamp(44px,10.8vw,67px);letter-spacing:-1.5px;line-height:1.65;margin:17px 0 10px}
+ .landing{padding:46px 6% 0;min-height:calc(100svh - 156px)}.landing-copy{max-width:100%}.landing-copy::before{inset-inline:0}.landing h1{font-size:clamp(44px,10.8vw,67px);letter-spacing:-1.5px;line-height:1.65;margin:17px 0 10px}
  .eyebrow{font-size:10px;gap:7px}.hero-copy{font-size:13px;line-height:2.2;max-width:335px}.landing-cta{width:100%;min-height:54px;margin-top:27px;min-width:0;padding:13px 21px;font-size:14px}.hero-note{font-size:10px;margin-top:13px}
- .venue-background{background-position:50% 70%}.step-home .venue-shade{background:linear-gradient(180deg,#04100aa8 0%,#04100a63 45%,#04100a10 62%,#020a06d6 100%)}
- .venue-stamp{display:none}.sports-strip{display:block;padding:17px 0 19px;margin-top:115px}.sports-caption{font-size:10px;display:block;margin-bottom:15px}.sports-list{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 10px}.sports-list>span{flex-direction:column;font-size:9px;gap:7px;text-align:center}.sports-list svg{width:19px;height:19px}.sports-list>span:nth-child(n+5){display:none}
+ .venue-background img{object-position:50% 70%}.step-home .venue-shade{background:linear-gradient(180deg,#04100aa8 0%,#04100a63 45%,#04100a10 62%,#020a06d6 100%)}
+ .venue-stamp{display:none}.sports-strip{display:block;padding:17px 0 19px;margin-top:115px}.sports-caption{font-size:10px;display:block;margin-bottom:15px}.sports-list{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 10px}.sports-list>span{flex-direction:column;font-size:9px;gap:7px;text-align:center}.sports-list svg{width:19px;height:19px}
  .site-footer{font-size:9px;padding:16px 0;gap:10px}.site-footer>span:nth-child(2){display:none}
  .journey-bar{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0 18px;margin:0 5%}.back-button{font-size:11px;min-height:36px}.journey-season{display:none}.journey-progress{width:100%;justify-content:space-between;gap:8px;padding-top:8px}.journey-progress li{font-size:9px;gap:5px}.journey-progress li:not(:last-child)::after{display:none}.step-number{width:21px;height:21px;font-size:9px}
  .page-title h1{font-size:31px;letter-spacing:-.8px;line-height:1.8;margin:10px 0 6px}.page-copy{font-size:12px;line-height:2.1}
@@ -247,7 +235,6 @@ button.seat-hit-area:hover{border-color:#d8efbd9c;box-shadow:0 0 40px #c2e69c2a}
  .section-detail>.eyebrow{grid-column:1/-1;font-size:10px;margin-bottom:6px}.section-letter{grid-column:1;grid-row:2/4;font-size:68px;margin:0}.section-detail h2{grid-column:2;font-size:16px;line-height:1.9}.welcome-name{grid-column:2;margin:9px 0 0;font-size:11px}.assigned-seat-summary{grid-column:1/-1;border:0;margin-top:19px;padding-top:0;justify-content:space-between;font-size:11px}.assigned-seat-summary strong{font-size:29px}.section-detail .primary,.section-detail .secondary{grid-column:1/-1;margin-top:17px;font-size:13px;min-height:53px}.section-help,.temporary-label{grid-column:2}
  .committee-navigation{order:2;border-inline-end:0;padding:0;width:100%}.committee-navigation h2{font-size:12px;margin-bottom:14px}.committee-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.committee-list button{font-size:11px;min-height:44px;padding:8px 10px;border-color:#afc6941f}.committee-list button.own{grid-column:1/-1}.committee-list button.own .your-section-tag{width:auto;padding:0}.committee-code{font-size:20px}.arena-footnote{text-align:start;font-size:10px;margin:20px 0 4px;line-height:1.9}
  .seat-scene-layout{display:flex;flex-direction:column;gap:24px;margin-top:22px}.seat-photograph{width:100%;aspect-ratio:3/2}.seat-story{width:100%;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center}.seat-story .eyebrow{grid-column:1/-1}.seat-story h2{font-size:17px;line-height:1.9;margin:3px 0;grid-column:1/-1}.story-rule{grid-column:1/-1;width:100%;margin:7px 0 12px;background:var(--line)}.seat-story>p{font-size:11px}.story-seat{font-size:42px;grid-column:2;grid-row:4/6;margin:0}.seat-owner{font-size:14px}.assigned-note{margin:5px 0;font-size:10px}.seat-plaque{font-size:16px;padding:2px 6px}.tap-seat{font-size:9px;padding:6px 9px;gap:4px;bottom:7%}.tap-seat svg{width:13px;height:13px}.neighbor-number{font-size:11px;padding:2px 5px}.seat-photo-caption{padding:24px 12px 10px;font-size:8px;gap:7px}.seat-photo-caption>span:nth-child(2){font-size:16px}
- .confirmation-stage{padding:15px 5% 35px}.confirmation-top{display:block;text-align:center;margin:5px 0 24px}.success-symbol{margin:0 auto 15px;width:47px;height:47px}.confirmation-top .eyebrow{justify-content:center}.confirmation-top h1{font-size:31px}.confirmation-top .page-copy{font-size:12px}.confirmation-photo .seat-photograph{aspect-ratio:1.4}.confirmation-photo .seat-hit-area{top:31%;height:50%}.confirmation-photo .seat-plaque{top:31%;font-size:19px}.confirmation-photo .neighbor-number{top:46%}.confirmation-bottom{display:block;margin-top:21px}.confirmation-bottom>div{justify-content:space-between;gap:17px;font-size:11px}.confirmation-bottom strong{font-size:32px}.confirmation-bottom .primary{width:100%;margin-top:21px;font-size:13px;min-height:55px}
  .ticket-stage{padding:15px 5% 25px;max-width:510px}.ticket-stage .page-title h1{font-size:30px}.ticket-stage .page-copy{font-size:12px}.membership-ticket{grid-template-columns:1fr;max-width:390px;margin-top:28px;border-radius:9px}
  .ticket-brand{padding:24px;display:grid;grid-template-columns:35px 1fr auto;gap:9px 13px;align-items:center}.ticket-brand>.club-mark{width:35px;height:50px;grid-row:1/3}.ticket-brand>div>span{font-size:8px}.ticket-brand h2{font-size:21px;line-height:1.7;margin-top:4px}.ticket-season{font-size:9px;text-align:end}.ticket-season strong{font-size:15px;letter-spacing:.3px}.ticket-official{grid-column:2/-1;font-size:9px;padding:0;margin:0;gap:5px}
  .ticket-info{padding:26px 25px 21px}.ticket-label{font-size:10px}.ticket-info h3{font-size:29px;margin:9px 0 17px;line-height:1.6}.ticket-field{padding-top:15px;margin-top:17px}.ticket-field strong{font-size:23px;margin-top:7px}.ticket-field .ticket-committee{font-size:17px;line-height:1.9}.ticket-university{font-size:10px;margin-top:16px}
@@ -262,7 +249,6 @@ button.seat-hit-area:hover{border-color:#d8efbd9c;box-shadow:0 0 40px #c2e69c2a}
  [lang=en] .ticket-brand h2{font-size:29px}
  [lang=en] .ticket-info h3{font-size:26px}
  [lang=en] .section-detail .eyebrow{font-size:9px;letter-spacing:1px}
- [lang=en] .confirmation-top h1{font-size:39px}
 }
 @media(max-width:370px){
  .site-header{gap:7px}.brand-lockup{gap:9px}.university-brand{font-size:7px}.club-brand strong{font-size:10px}.club-brand small{display:none}.language-switcher{font-size:9px;gap:4px}.club-mark{width:24px}
