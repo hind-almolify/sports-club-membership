@@ -1,0 +1,22 @@
+.page{position:relative;isolation:isolate;min-height:100svh;padding:30px 20px 40px;display:flex;flex-direction:column;align-items:center;background:#07110d;color:#f1f0e7}
+.background{object-fit:cover;object-position:center;z-index:-2}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#07110dec,#0b2118d9);z-index:-1}
+.header{text-align:center;width:100%;max-width:480px;margin-bottom:24px}
+.logos{display:flex;align-items:center;justify-content:center;gap:25px;width:fit-content;margin:0 auto 24px;min-height:70px}
+.clubLogo{display:flex;align-items:center;justify-content:center;width:64px;height:64px}
+.clubLogo :global(.club-mark){width:56px;height:56px}
+.divider{height:42px;width:1px;background:#d9e4d040}
+.header h1{font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.7}
+.header p{font-size:12px;letter-spacing:1px;color:#c7d5b7;margin-top:6px}
+.card{width:100%;max-width:480px;background:#f1f0e7;color:#192e20;border-radius:12px;padding:26px 22px;text-align:center;box-shadow:0 20px 70px #0005}
+.statusIcon{color:#204331;margin:0 auto 14px;width:fit-content}
+.card h2{font-size:23px;font-weight:700;line-height:1.7}
+.subtitle{font-size:12px;line-height:2;color:#52664b;margin-top:7px}
+.details{margin:24px 0 0;text-align:start}
+.details>div{padding:13px 0;border-top:1px solid #192e2020;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:baseline;gap:14px}
+.details dt{font-size:11px;color:#66775c;line-height:1.9}
+.details dd{margin:0;font-size:14px;font-weight:600;line-height:1.9;overflow-wrap:anywhere}
+.valid{color:#204331}
+.issuer{border-top:1px solid #192e2020;padding-top:18px;margin-top:10px;font-size:10px;color:#66775c;line-height:2}
+.home{display:inline-block;margin-top:22px;color:#204331;font-size:12px;text-underline-offset:5px}
+@media(min-width:701px){.page{padding-top:45px}.card{padding:32px}.header{margin-bottom:28px}}

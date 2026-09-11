@@ -1,3 +1,4 @@
+import { membershipQr } from "./membership-qr";
 import type { Committee, Language, Member } from "./types";
 import type { Translations } from "./translations";
 import { committeeName } from "./committees";
@@ -31,11 +32,14 @@ export async function createTicketImage(member: Member, committee: Committee, la
   rule(581);text(t.academicId,629,23,"#748172");text(member.academicId,694,46,"#14271c",600);
   rule(738);text(t.committee,787,23,"#748172");text(committeeName(committee,language),851,language === "ar" ? 36 : 35,"#14271c",600);
   rule(904);text(t.seat,963,23,"#748172");text(member.seat,1043,66,"#14271c",600);
-  const originX=442, originY=1090, cell=7;
-  ctx.fillStyle="#203e2b";
-  for(const [x,y] of [[0,0],[20,0],[0,20]]) {ctx.fillRect(originX+x*cell,originY+y*cell,7*cell,7*cell);ctx.clearRect(originX+(x+1)*cell,originY+(y+1)*cell,5*cell,5*cell);ctx.fillStyle="#f1f0e7";ctx.fillRect(originX+(x+1)*cell,originY+(y+1)*cell,5*cell,5*cell);ctx.fillStyle="#203e2b";ctx.fillRect(originX+(x+2)*cell,originY+(y+2)*cell,3*cell,3*cell);}
-  for(let y=0;y<27;y++)for(let x=0;x<27;x++){if((x<8&&y<8)||(x>18&&y<8)||(x<8&&y>18))continue;if((x*7+y*11+x*y)%5<2)ctx.fillRect(originX+x*cell,originY+y*cell,cell,cell);}
-  text(t.qrPlaceholder,1330,20,"#697b67");text(t.university,1422,26,"#435d47");
+  const qr = membershipQr(window.location.origin, member.seat);
+  const cell = Math.floor(216 / qr.size), dimension = cell * qr.size;
+  const originX = (canvas.width - dimension) / 2, originY = 1080;
+  ctx.fillStyle = "#f1f0e7";
+  ctx.fillRect(originX, originY, dimension, dimension);
+  ctx.fillStyle = "#162d1c";
+  for (const [x,y] of qr.cells) ctx.fillRect(originX + x * cell, originY + y * cell, cell, cell);
+  text(t.qrCaption,1330,20,"#697b67");text(t.university,1422,26,"#435d47");
   return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Image export failed")),"image/png"));
 }
 export function downloadTicket(blob: Blob, seat: string) {
