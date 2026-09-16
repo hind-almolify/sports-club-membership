@@ -280,3 +280,34 @@ button.seat-hit-area:hover{border-color:#d8efbd9c;box-shadow:0 0 40px #c2e69c2a}
 .committee-list button,.section-detail,.seat-story,.ticket-info{min-width:0}
 .committee-list button>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .section-detail h2,.seat-story h2,.ticket-committee{overflow-wrap:anywhere}
+
+/* Section A accreditation only; regular membership ticket styles are unchanged. */
+.section-a-pass{width:min(100%,540px);margin:32px auto 24px;color:#edf2e4;background:#102b20;border:1px solid #819578;border-radius:12px;overflow:hidden;box-shadow:0 22px 60px #0004}
+.pass-header{display:flex;align-items:center;gap:20px;padding:24px 28px;border-bottom:1px solid #81957850}
+.pass-header .club-mark{width:54px;flex-shrink:0}
+.pass-header>div{display:grid;gap:9px;min-width:0}.pass-header strong{font-size:15px;line-height:1.8}.pass-header span{color:#c3d4b5;font-size:11px}
+.pass-access{display:flex;align-items:center;gap:20px;padding:20px 28px;background:#1c3e2e;border-bottom:1px solid #81957850}
+.pass-access>strong{font:600 48px/1 "Barlow Condensed",sans-serif;letter-spacing:2px}.pass-access>div{display:grid;gap:6px}.pass-access div span{font-size:13px;font-weight:600}.pass-access small{font-size:10px;color:#c3d4b5;letter-spacing:1px}
+.pass-zone{margin-inline-start:auto;font:600 48px/1 "Barlow Condensed",sans-serif;border-inline-start:1px solid #81957870;padding-inline-start:22px;color:#cddfb7}
+.pass-identity{padding:28px;background:#f1f0e7;color:#14271c;text-align:start}.pass-identity .ticket-label{color:#61735f}.pass-identity h3{font-size:clamp(23px,4vw,31px);line-height:1.65;margin:8px 0 0;overflow-wrap:anywhere}
+.pass-role{font-size:16px;font-weight:550;line-height:1.9;color:#42644c;margin:5px 0 0;overflow-wrap:anywhere}
+.pass-section{display:grid;gap:5px;margin-top:22px;padding-top:18px;border-top:1px solid #b9c1b3}.pass-section strong{font-size:14px;line-height:1.8;text-align:start}.pass-section span{font-size:12px;color:#61735f;text-align:start}
+.pass-verification{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 28px}.pass-verification>div:first-child{display:flex;flex-direction:column;gap:8px;min-width:0}.pass-verification .ticket-label{color:#c3d4b5;font-size:10px}.pass-seat{font:600 36px/1.3 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}.pass-status{font-size:10px;color:#c3d4b5}
+.pass-qr{display:flex;flex-direction:column;align-items:center;gap:9px;max-width:130px;text-align:center}.pass-qr .membership-qr{width:108px;height:108px}.pass-qr>span{font-size:9px;color:#c3d4b5;line-height:1.8}
+.section-a-pass footer{display:flex;justify-content:space-between;gap:12px;padding:15px 28px;border-top:1px solid #81957850;font-size:9px;color:#c3d4b5;line-height:1.8}
+@media(max-width:480px){.pass-header,.pass-access,.pass-identity,.pass-verification{padding:20px}.pass-header{gap:14px}.pass-header strong{font-size:13px}.pass-access{gap:14px}.pass-access>strong,.pass-zone{font-size:40px}.pass-zone{padding-inline-start:14px}.pass-access div span{font-size:12px}.pass-role{font-size:14px}.pass-seat{font-size:30px}.section-a-pass footer{padding:14px 20px}.pass-qr{max-width:112px}}
+
+/* Section A image coordinates: central chair and plaque stay aligned with the photo. */
+.seat-photograph-main-stand>img{object-position:50% 50%}
+.seat-photograph-main-stand .seat-hit-area{top:30%;left:28%;width:44%;height:66%;border-radius:18% 18% 8% 8%;border-color:#d6c6a344;box-shadow:inset 0 0 22px #d6c6a30b}
+.seat-photograph-main-stand .seat-hit-area:hover{border-color:#e7d8b99c;box-shadow:0 0 24px #d6c6a322}
+.seat-photograph-main-stand .seat-hit-area:focus-visible{outline:2px solid #e7d8b9;outline-offset:3px}
+.seat-photograph-main-stand .seat-plaque{top:92%;font-size:clamp(14px,1.4vw,20px);padding:3px 10px;border:1px solid #b3a080;border-radius:3px;background:linear-gradient(#e2d5b9,#cabb9d);color:#242b22;box-shadow:0 2px 4px #0009,inset 0 1px 0 #f5ead0a6;letter-spacing:.5px}
+.seat-photograph-main-stand .tap-seat{bottom:26%;background:#17271de0;border-color:#d6c6a366}
+.seat-photograph-main-stand .seat-light{inset:30% 28% 4%;background:radial-gradient(ellipse,#d6c6a30b,transparent 74%)}
+@media(max-width:700px){
+ .seat-photograph-main-stand{aspect-ratio:1/1}
+ .seat-photograph-main-stand .seat-hit-area{left:17%;width:66%}
+ .seat-photograph-main-stand .seat-plaque{font-size:14px;padding:3px 8px}
+ .seat-photograph-main-stand .seat-light{inset-inline:17%}
+}

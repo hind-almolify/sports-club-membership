@@ -1,5 +1,7 @@
 import type { Language } from "./types";
 const ar = {
+ mainStandSeatAlt: "مقعد مركزي في المدرج الرئيسي تحيط به مقاعد تحمل شعار النادي ووسم VIP",
+ vipPass: "بطاقة اعتماد النادي", mainStand: "المدرج الرئيسي", stadiumAccess: "دخول الملعب", role: "المنصب",
  university: "جامعة المجمعة", universitySub: "الهوية الجامعية", club: "نادي الرياضة الجامعية", clubSub: "رياضات متعددة. روح واحدة.",
  home: "الرئيسية", language: "اللغة", season: "موسم", journey: "رحلة عضويتك", back: "رجوع", findMember: "البحث عن العضو", sectionStep: "القسم", seatStep: "المقعد", ticketStep: "التذكرة",
  heroEyebrow: "هنا تبدأ حكايتك", heroLine1: "مكانك بيننا.", heroLine2: "وقصتك معنا.", heroCopy: "شغف يجمعنا، وطموح يحركنا. خذ مكانك في نادي الرياضة الجامعية، وكن جزءًا من الحكاية.", heroCta: "ابحث عن مقعدك", heroNote: "من شغفك بالرياضة، تبدأ الرحلة.", community: "نادي واحد. لكل الرياضات.", athletics: "ألعاب القوى", basketball: "كرة السلة", volleyball: "الكرة الطائرة", swimming: "السباحة", badminton: "الريشة الطائرة", football: "كرة القدم", footer: "نلعب. نتعلم. نتواصل. ننمو.",
@@ -10,6 +12,8 @@ const ar = {
 } as const;
 export type Translations = { [K in keyof typeof ar]: string };
 const en: Translations = {
+ mainStandSeatAlt: "Central Main Stand seat surrounded by seats with club branding and VIP labels",
+ vipPass: "CLUB ACCREDITATION", mainStand: "MAIN STAND", stadiumAccess: "STADIUM ACCESS", role: "Role / position",
  university: "Majmaah University", universitySub: "UNIVERSITY IDENTITY", club: "University Sports Club", clubSub: "DIFFERENT SPORTS. ONE SPIRIT.",
  home: "Home", language: "Language", season: "Season", journey: "Your membership journey", back: "Back", findMember: "Find Member", sectionStep: "Your Section", seatStep: "Your Seat", ticketStep: "Your Ticket",
  heroEyebrow: "YOUR NEXT CHAPTER STARTS HERE", heroLine1: "YOUR SEAT.", heroLine2: "A BIGGER STORY.", heroCopy: "Different sports. Shared ambition. Take your place in the University Sports Club and become part of the story.", heroCta: "FIND YOUR SEAT", heroNote: "It starts with your love of sport.", community: "ONE CLUB. EVERY SPORT.", athletics: "Athletics", basketball: "Basketball", volleyball: "Volleyball", swimming: "Swimming", badminton: "Badminton", football: "Football", footer: "PLAY. LEARN. CONNECT. GROW.",

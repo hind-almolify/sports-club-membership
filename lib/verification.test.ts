@@ -37,7 +37,7 @@ test("verification queries only seat number and returns only the public fields",
     calls++;
     const url=new URL(typeof input==="string"?input:input instanceof URL?input.href:input.url);
     assert.equal(url.pathname,"/rest/v1/members");
-    assert.equal(url.searchParams.get("select"),"name,committee,committee_code,seat_number");
+    assert.equal(url.searchParams.get("select"),"name,committee,committee_code,seat_number,role");
     assert.equal(url.searchParams.get("seat_number"),"eq.MD-001");
     assert.equal(url.searchParams.has("academic_id"),false);
     assert.equal(init?.cache,"no-store");
@@ -49,6 +49,20 @@ test("verification queries only seat number and returns only the public fields",
   }
   assert.equal(calls,0);
   assert.deepEqual(await verifyMember("MD-001"),{status:"found",member});
+  for (const role of ['رئيسة النادي', 'مسؤولة تنسيق الفعاليات والبرامج الرياضية', null, '', undefined]) {
+    payload=[{...member,committee:'الهيكلة الإدارية',committee_code:'A',role,academic_id:'123456789'}];
+    const result=await verifyMember('MD-001');
+    assert.equal(result.status,'found');
+    if(result.status==='found') {
+      assert.equal(result.member.role,role?.trim()?role:null);
+      assert.equal(result.member.committee_code,'A');
+      assert.equal('academic_id' in result.member,false);
+    }
+  }
+  payload=[{...member,committee_code:'F',role:'private role'}];
+  const regular=await verifyMember('MD-001');
+  if(regular.status==='found') assert.equal('role' in regular.member,false);
+  else assert.fail('Regular member verification failed');
   payload=[];
   assert.deepEqual(await verifyMember("MD-001"),{status:"not-found"});
   payload=[member,member];

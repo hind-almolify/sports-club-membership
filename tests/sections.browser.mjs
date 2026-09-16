@@ -34,12 +34,12 @@ try {
    const seat=page.locator('button.seat-hit-area');
    const box=await seat.boundingBox();assert.ok(box.width>=44&&box.height>=44);
    await seat.click();
-   assert.equal(await page.locator('.ticket-committee').innerText(),section.arabic);
-   assert.equal(await page.locator('.ticket-number').innerText(),section.code+'-042');
-   assert.ok((await page.locator('.membership-ticket').innerText()).includes('123456789'));
+   assert.equal(await page.locator(section.code==='A'?'.pass-section strong':'.ticket-committee').innerText(),section.arabic);
+   assert.equal(await page.locator(section.code==='A'?'.pass-seat':'.ticket-number').innerText(),section.code+'-042');
+   if(section.code!=='A')assert.ok((await page.locator('.membership-ticket').innerText()).includes('123456789'));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'ticket overflow '+width);
    await page.getByRole('button',{name:'English',exact:true}).click();
-   assert.equal(await page.locator('.ticket-committee').innerText(),section.name);
+   assert.equal(await page.locator(section.code==='A'?'.pass-section span':'.ticket-committee').innerText(),section.name);
    assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'English overflow '+width);
    if(section.code==='E'&&width===390){

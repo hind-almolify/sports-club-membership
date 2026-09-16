@@ -1,3 +1,4 @@
+import { memberRole } from "./section-a-pass.ts";
 import { resolveCommittee } from "./committees.ts";
 import type { Member } from "./types";
 
@@ -13,6 +14,7 @@ export interface MemberRecord {
   committee: string;
   committee_code: string;
   seat_number: string | number;
+  role?: string | null;
 }
 export function toMember(record: MemberRecord): Member {
   if (!record || !validAcademicId(record.academic_id) ||
@@ -23,7 +25,7 @@ export function toMember(record: MemberRecord): Member {
   const committee = resolveCommittee(record.committee_code, record.committee);
   if (!committee) throw new Error("Unknown member section");
   return { name: record.name, englishName: record.name, academicId: normalizeAcademicId(record.academic_id),
-    committee: committee.code, committeeLabel: committee.arabic, seat: String(record.seat_number), season: "2026/2027" };
+    committee: committee.code, committeeCode: record.committee_code, committeeLabel: committee.arabic, seat: String(record.seat_number), season: "2026/2027", ...(record.role !== undefined ? { role: memberRole(record.role) } : {}) };
 }
 export async function lookupMember(academicId: string): Promise<Member> {
   const response = await fetch("/api/members/lookup", {

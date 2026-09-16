@@ -1,13 +1,16 @@
+import { isSectionAPass, memberRole } from "./section-a-pass";
+import { createSectionAPassImage } from "./section-a-export";
 import { membershipQr } from "./membership-qr";
 import type { Committee, Language, Member } from "./types";
 import type { Translations } from "./translations";
 import { committeeName } from "./committees";
 
 export function ticketText(member: Member, committee: Committee, language: Language, t: Translations) {
-  return [t.club, `${t.memberName}: ${language === "ar" ? member.name : member.englishName}`, `${t.academicId}: ${member.academicId}`, `${t.section}: ${committee.code}`, `${t.committee}: ${committeeName(committee,language)}`, `${t.seat}: ${member.seat}`, `${t.season}: ${member.season}`].join("\n");
+  return [t.club, ...(isSectionAPass(member) ? ["VIP", t.mainStand, ...(memberRole(member.role) ? [t.role + ": " + member.role] : [])] : []), `${t.memberName}: ${language === "ar" ? member.name : member.englishName}`, `${t.academicId}: ${member.academicId}`, `${t.section}: ${committee.code}`, `${t.committee}: ${committeeName(committee,language)}`, `${t.seat}: ${member.seat}`, `${t.season}: ${member.season}`].join("\n");
 }
 // Native canvas export keeps Arabic shaping intact and produces a phone-friendly PNG.
 export async function createTicketImage(member: Member, committee: Committee, language: Language, t: Translations): Promise<Blob> {
+  if (isSectionAPass(member)) return createSectionAPassImage(member, committee, language, t);
   await document.fonts.ready;
   const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1560;
   const ctx = canvas.getContext("2d"); if(!ctx) throw new Error("Canvas unavailable");

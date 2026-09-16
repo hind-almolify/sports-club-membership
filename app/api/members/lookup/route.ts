@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     }
     const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
     const { data, error } = await supabase.from("members")
-      .select("name,academic_id,committee,committee_code,seat_number")
+      .select("name,academic_id,committee,committee_code,seat_number,role")
       .eq("academic_id", normalizeAcademicId(academicId))
       .abortSignal(AbortSignal.timeout(10000))
       .maybeSingle();
@@ -53,9 +53,9 @@ export async function POST(request: Request) {
       return failure();
     }
     if (!data) return Response.json({ error: "لم نعثر على عضوية بهذا الرقم." }, { status: 404, headers });
-    const { name, academic_id, committee, committee_code, seat_number } = data;
-    const member = toMember({ name, academic_id, committee, committee_code, seat_number });
-    return Response.json({ name, academic_id, committee: member.committeeLabel, committee_code: member.committee, seat_number }, { headers });
+    const { name, academic_id, committee, committee_code, seat_number, role } = data;
+    const member = toMember({ name, academic_id, committee, committee_code, seat_number, role });
+    return Response.json({ name, academic_id, committee: member.committeeLabel, committee_code, seat_number, ...(member.role !== undefined ? { role: member.role } : {}) }, { headers });
   } catch (error) {
     logLookupError(error);
     return failure();
