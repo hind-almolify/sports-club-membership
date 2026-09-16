@@ -1,4 +1,5 @@
 import "server-only";
+import { resolveCommittee } from "./committees.ts";
 import { createClient } from "@supabase/supabase-js";
 
 type VerifiedMember = { name: string; committee: string; seat_number: string };
@@ -18,7 +19,7 @@ export async function verifyMember(seatNumber: string): Promise<VerificationResu
       global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
     });
     const { data, error } = await supabase.from("members")
-      .select("name,committee,seat_number")
+      .select("name,committee,committee_code,seat_number")
       .eq("seat_number", seatNumber)
       .abortSignal(AbortSignal.timeout(10000))
       .maybeSingle();
@@ -27,7 +28,9 @@ export async function verifyMember(seatNumber: string): Promise<VerificationResu
     if (typeof data.name !== "string" || !data.name.trim() ||
         typeof data.committee !== "string" || !data.committee.trim() ||
         data.seat_number !== seatNumber) return { status: "unavailable" };
-    return { status: "found", member: { name: data.name, committee: data.committee, seat_number: data.seat_number } };
+    const committee = resolveCommittee(typeof data.committee_code === "string" ? data.committee_code : "", data.committee);
+    if (!committee) return { status: "unavailable" };
+    return { status: "found", member: { name: data.name, committee: committee.arabic, seat_number: data.seat_number } };
   } catch {
     return { status: "unavailable" };
   }

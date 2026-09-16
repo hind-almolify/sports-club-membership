@@ -275,3 +275,8 @@ button.seat-hit-area:hover{border-color:#d8efbd9c;box-shadow:0 0 40px #c2e69c2a}
 .membership-qr{display:block;flex-shrink:0}
 .membership-qr svg{display:block;width:100%;height:100%}
 .membership-qr:focus-visible{outline:2px solid #204331;outline-offset:4px}
+
+/* Wrap full official names while retaining the existing layout. */
+.committee-list button,.section-detail,.seat-story,.ticket-info{min-width:0}
+.committee-list button>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.section-detail h2,.seat-story h2,.ticket-committee{overflow-wrap:anywhere}

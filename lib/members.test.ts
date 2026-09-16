@@ -1,3 +1,4 @@
+import { committees, resolveCommittee } from './committees.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeAcademicId, validAcademicId, toMember } from './members.ts';
@@ -13,7 +14,7 @@ test('normalizes Arabic and Persian academic IDs and rejects malformed input', (
   assert.equal(validAcademicId(' ١٢٣٤٥٦٧٨٩ '), true);
 });
 test('maps database names, committee code and seat without demo data', () => {
-  assert.deepEqual(toMember(record), { name: record.name, englishName: record.name, academicId: record.academic_id, committee: 'B', committeeLabel: record.committee, seat: 'B-042', season: '2026/2027' });
+  assert.deepEqual(toMember(record), { name: record.name, englishName: record.name, academicId: record.academic_id, committee: 'B', committeeLabel: committees[1].arabic, seat: 'B-042', season: '2026/2027' });
   assert.equal(toMember({ ...record, seat_number: 42 }).seat, '42');
   assert.throws(() => toMember({ ...record, committee: '' }));
 });
@@ -41,7 +42,7 @@ test('lookup validates before querying and handles Supabase results safely', asy
   const found = await POST(request({ academic_id: ' ١٢٣٤٥٦٧٨٩ ' }));
   assert.equal(found.status, 200);
   assert.equal(found.headers.get('Cache-Control'), 'no-store');
-  assert.deepEqual(await found.json(), record);
+  assert.deepEqual(await found.json(), { ...record, committee: committees[1].arabic });
   payload = [];
   assert.equal((await POST(request({ academic_id: record.academic_id }))).status, 404);
   payload = [record, record];
@@ -54,4 +55,21 @@ test('lookup validates before querying and handles Supabase results safely', asy
   const previousCalls = calls;
   assert.equal((await POST(request({ academic_id: record.academic_id }))).status, 500);
   assert.equal(calls, previousCalls);
+});
+
+test('all six sections preserve seats and resolve bilingual official names', () => {
+ assert.equal(committees.length, 6);
+ assert.equal(new Set(committees.map(c => c.code)).size, 6);
+ assert.equal(new Set(committees.map(c => c.angle)).size, 6);
+ for (const section of committees) {
+  const seat = section.code + '-042';
+  const member = toMember({ ...record, committee_code: section.code, committee: section.arabic, seat_number: seat });
+  assert.equal(member.committee, section.code);
+  assert.equal(member.committeeLabel, section.arabic);
+  assert.equal(member.seat, seat);
+  assert.equal(resolveCommittee('legacy', section.name), section);
+  assert.equal(resolveCommittee('legacy', section.arabic), section);
+ }
+ assert.throws(() => toMember({ ...record, committee_code: 'unknown' }));
+ assert.equal(toMember({ ...record, committee_code: 'MD', committee: committees[5].arabic, seat_number: 'MD-001' }).seat, 'MD-001');
 });

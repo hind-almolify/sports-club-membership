@@ -4,7 +4,7 @@ import type { Translations } from "./translations";
 import { committeeName } from "./committees";
 
 export function ticketText(member: Member, committee: Committee, language: Language, t: Translations) {
-  return [t.club, `${t.memberName}: ${language === "ar" ? member.name : member.englishName}`, `${t.academicId}: ${member.academicId}`, `${t.committee}: ${committeeName(committee,language)}`, `${t.seat}: ${member.seat}`, `${t.season}: ${member.season}`].join("\n");
+  return [t.club, `${t.memberName}: ${language === "ar" ? member.name : member.englishName}`, `${t.academicId}: ${member.academicId}`, `${t.section}: ${committee.code}`, `${t.committee}: ${committeeName(committee,language)}`, `${t.seat}: ${member.seat}`, `${t.season}: ${member.season}`].join("\n");
 }
 // Native canvas export keeps Arabic shaping intact and produces a phone-friendly PNG.
 export async function createTicketImage(member: Member, committee: Committee, language: Language, t: Translations): Promise<Blob> {
@@ -30,7 +30,18 @@ export async function createTicketImage(member: Member, committee: Committee, la
   text(t.officialMember,395,23,"#4f745a");text(t.memberName,460,23,"#748172");text(language === "ar" ? member.name : member.englishName,538,55,"#14271c",700);
   const rule = (y:number) => {ctx.strokeStyle="#b9c1b3";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(132,y);ctx.lineTo(948,y);ctx.stroke();}
   rule(581);text(t.academicId,629,23,"#748172");text(member.academicId,694,46,"#14271c",600);
-  rule(738);text(t.committee,787,23,"#748172");text(committeeName(committee,language),851,language === "ar" ? 36 : 35,"#14271c",600);
+  rule(738);text(`${t.committee} · ${committee.code}`,787,23,"#748172");
+  // Wrap long names instead of horizontally compressing the exported lettering.
+  const sectionName = committeeName(committee,language), size = language === "ar" ? 36 : 35;
+  ctx.font = `600 ${size}px ${font}`;
+  const lines: string[] = []; let line = "";
+  for (const word of sectionName.split(" ")) {
+    const next = line ? line + " " + word : word;
+    if (line && ctx.measureText(next).width > 850) { lines.push(line); line = word; }
+    else line = next;
+  }
+  if (line) lines.push(line);
+  lines.forEach((value,index) => text(value, lines.length > 1 ? 832 + index*43 : 851, size,"#14271c",600));
   rule(904);text(t.seat,963,23,"#748172");text(member.seat,1043,66,"#14271c",600);
   const qr = membershipQr(window.location.origin, member.seat);
   const cell = Math.floor(216 / qr.size), dimension = cell * qr.size;

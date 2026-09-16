@@ -37,7 +37,7 @@ test("verification queries only seat number and returns only the public fields",
     calls++;
     const url=new URL(typeof input==="string"?input:input instanceof URL?input.href:input.url);
     assert.equal(url.pathname,"/rest/v1/members");
-    assert.equal(url.searchParams.get("select"),"name,committee,seat_number");
+    assert.equal(url.searchParams.get("select"),"name,committee,committee_code,seat_number");
     assert.equal(url.searchParams.get("seat_number"),"eq.MD-001");
     assert.equal(url.searchParams.has("academic_id"),false);
     assert.equal(init?.cache,"no-store");

@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { normalizeAcademicId, validAcademicId } from "../../../../lib/members.ts";
+import { normalizeAcademicId, validAcademicId, toMember } from "../../../../lib/members.ts";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "no-store" };
@@ -54,7 +54,8 @@ export async function POST(request: Request) {
     }
     if (!data) return Response.json({ error: "لم نعثر على عضوية بهذا الرقم." }, { status: 404, headers });
     const { name, academic_id, committee, committee_code, seat_number } = data;
-    return Response.json({ name, academic_id, committee, committee_code, seat_number }, { headers });
+    const member = toMember({ name, academic_id, committee, committee_code, seat_number });
+    return Response.json({ name, academic_id, committee: member.committeeLabel, committee_code: member.committee, seat_number }, { headers });
   } catch (error) {
     logLookupError(error);
     return failure();

@@ -1,12 +1,18 @@
 import type { Committee, Language } from "./types";
-// Update this single list when official committee names are provided.
+// Code is the stable section/zone ID. Equal zones; leadership is centered in the upper main stand.
+// Angles run clockwise from the right and control the map independently of list order.
 export const committees: Committee[] = [
- { code: "A", name: "Committee 1", arabic: "لجنة 1", official: false },
- { code: "B", name: "Committee 2", arabic: "لجنة 2", official: false },
- { code: "C", name: "Committee 3", arabic: "لجنة 3", official: false },
- { code: "D", name: "Development & Volunteer Hours", arabic: "التطوير - الساعات التطوعية", official: true },
- { code: "E", name: "Committee 4", arabic: "لجنة 4", official: false },
- { code: "F", name: "Committee 5", arabic: "لجنة 5", official: false },
- { code: "G", name: "Committee 6", arabic: "لجنة 6", official: false },
+ { code: "A", name: "Administrative Structure", arabic: "الهيكلة الإدارية", angle: 270, stand: "main" },
+ { code: "B", name: "Sports Events Committee", arabic: "لجنة الفعاليات الرياضية", angle: -30 },
+ { code: "C", name: "Sports Programs Committee", arabic: "لجنة البرامج الرياضية", angle: 30 },
+ { code: "D", name: "Public Relations Committee", arabic: "لجنة العلاقات العامة", angle: 90 },
+ { code: "E", name: "Sports Events & Programs Coordination Committee", arabic: "لجنة تنسيق الفعاليات والبرامج الرياضية", angle: 150 },
+ { code: "F", name: "Media Committee", arabic: "لجنة الإعلام", angle: 210 },
+
 ];
 export const committeeName = (committee: Committee, language: Language) => language === "ar" ? committee.arabic : committee.name;
+// Resolve official names before legacy codes, preserving existing seat identifiers.
+export function resolveCommittee(code: string, name = "") {
+ return committees.find(c => c.arabic === name.trim() || c.name.toLowerCase() === name.trim().toLowerCase())
+   ?? committees.find(c => c.code === code.trim().toUpperCase());
+}

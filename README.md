@@ -1,36 +1,17 @@
 # University Sports Club
 
-Mobile-first Next.js, TypeScript and Tailwind CSS prototype. Mock data only; no database or authentication.
+Next.js membership experience with Arabic (default) and English, backed by Supabase.
 
-## Local preview
+## Run and verify
 
-Requires Node.js 22.13+ and npm.
+Node.js 22.13+ and npm are required. Configure server-only SUPABASE_URL and SUPABASE_SECRET_KEY in .env.local. Run npm install, npm run dev, and open http://localhost:3000. Production: npm run build then npm start. Run npm test and npm run typecheck for validation.
 
-```sh
-npm install
-npm run dev
-```
+## Sections and member records
 
-Open http://localhost:3000. To preview on a phone connected to the same Wi-Fi, use the Network URL printed by Next.js (allow local-network access through the firewall if prompted).
+lib/committees.ts is the shared source of official Arabic/English names, stable zone codes A–F, and map angles. A (Administrative Structure) occupies the center of the upper main stand with a subtle architectural frame and aligned seat rows; zone size, seat size, palette and interactions remain consistent with the other zones. Full names appear beside the map and in accessible zone labels; compact codes keep the map legible on phones.
 
-Demo Academic ID: **442013456** (Arabic numerals also accepted).
+The members table supplies name, academic_id, committee, committee_code and seat_number. An exact official Arabic/English name takes precedence over legacy codes; otherwise A–F resolve directly. B–F represent Sports Events, Sports Programs, Public Relations, Coordination, and Media respectively. Existing seat numbers are preserved, including prefixes different from the new zone code. Unrecognized names/codes (including retired G) require an explicit database correction; the app never invents a section or a seat. No database records are modified by this update.
 
-Flow: Find your seat → enter Academic ID → select committee D → click seat D-024 → membership ticket. Other committee sections can be explored; only the member’s assigned seat opens her ticket.
+Flow: Academic ID → assigned section → assigned seat → membership ticket. A real member record is required; no demo IDs are enabled. The shared section configuration also supplies ticket exports and public QR verification names. QR verification exposes only name, section and seat, never the academic ID. An optional WebMCP action opens the member pass; the regular interface works independently.
 
-## Verification
-
-```sh
-npm run typecheck
-npm test
-npm run build
-```
-
-For a production preview, run `npm start` after building.
-
-Member records and committee labels are in `lib/members.ts`. The QR is explicitly a non-scannable visual placeholder. All data is bundled for demonstration, not a secure member system. Refreshing returns to the landing page. The arena is an interactive SVG with keyboard-accessible committee sections and native seat buttons. Transitions respect reduced-motion preferences. No external images or fonts are needed.
-
-An optional, feature-detected WebMCP action opens the mock pass in supported browsers. Its runtime contract has not been verified in a WebMCP-enabled browser. The regular interface works independently. For phone preview, replace localhost with your computer's LAN IPv4 address; 0.0.0.0 is a bind address, not a phone preview URL.
-
-Development and production use separate generated directories (.next and .next-production) to keep local previews independent of production builds.
-
-Automatic build-directory cleanup is disabled because OneDrive marks generated directories as Windows reparse points. If you later move the project outside OneDrive, you can remove cleanDistDir from next.config.mjs to restore default cleanup.
+To rename a section, update its configuration entry while preserving its code. When adding/removing zones, update the configured angles to distribute them evenly and migrate affected member records explicitly.

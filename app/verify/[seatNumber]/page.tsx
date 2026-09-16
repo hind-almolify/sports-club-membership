@@ -36,7 +36,7 @@ export default async function VerificationPage({ params }: { params: Promise<{ s
       <p className={styles.subtitle}>{member ? "هذه العضوية سارية في نادي الرياضة الجامعية" : result.status === "not-found" ? "لم يتم العثور على عضوية مسجلة بهذا الرقم." : "تعذر التحقق الآن. يرجى المحاولة مرة أخرى لاحقًا."}</p>
       {member && <dl className={styles.details}>
         <div><dt>اسم العضو</dt><dd>{member.name}</dd></div>
-        <div><dt>اللجنة</dt><dd>{member.committee}</dd></div>
+        <div><dt>اللجنة / القسم</dt><dd>{member.committee}</dd></div>
         <div><dt>رقم العضوية / المقعد</dt><dd><bdi>{member.seat_number}</bdi></dd></div>
         <div><dt>الموسم</dt><dd><bdi>2026/2027</bdi></dd></div>
         <div><dt>الحالة</dt><dd className={styles.valid}>سارية</dd></div>

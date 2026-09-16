@@ -1,3 +1,4 @@
+import { resolveCommittee } from "./committees.ts";
 import type { Member } from "./types";
 
 export function normalizeAcademicId(value: string) {
@@ -19,8 +20,10 @@ export function toMember(record: MemberRecord): Member {
       !["string", "number"].includes(typeof record.seat_number) || !String(record.seat_number).trim()) {
     throw new Error("Invalid member response");
   }
+  const committee = resolveCommittee(record.committee_code, record.committee);
+  if (!committee) throw new Error("Unknown member section");
   return { name: record.name, englishName: record.name, academicId: normalizeAcademicId(record.academic_id),
-    committee: record.committee_code, committeeLabel: record.committee, seat: String(record.seat_number), season: "2026/2027" };
+    committee: committee.code, committeeLabel: committee.arabic, seat: String(record.seat_number), season: "2026/2027" };
 }
 export async function lookupMember(academicId: string): Promise<Member> {
   const response = await fetch("/api/members/lookup", {
